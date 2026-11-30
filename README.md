@@ -1,31 +1,24 @@
-# Tuquet Multi-Tenant Storage Hub
+# Operon Storage Hub
 
-> **Dedicated Multi-Tenant Object Storage, Cloudflare D1/R2 Engine & RFC 4918 WebDAV Server for the Tuquet Antidetect Ecosystem.**
+> **Dedicated Multi-Tenant Object Storage, Cloudflare D1/R2 Engine & RFC 4918 WebDAV Server for the Operon Ecosystem.**
 
-[![CI](https://github.com/tuquet/storage/actions/workflows/ci.yml/badge.svg)](https://github.com/tuquet/storage/actions/workflows/ci.yml)
+[![CI](https://github.com/operon-system/storage/actions/workflows/ci.yml/badge.svg)](https://github.com/operon-system/storage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Overview
 
-Tuquet Storage Hub extends and hardens the modern Cloudflare Pages/Functions stack into an enterprise-grade multi-tenant storage subsystem:
+Operon Storage Hub extends and hardens the modern Cloudflare Pages/Functions stack into an enterprise-grade multi-tenant storage subsystem:
 - **Multi-Tenant Data Isolation**: D1 SQLite schema with strict `tenant_id` scoping and indexed queries.
 - **Antidetect Browser Profile Sync**: Presigned S3/R2 direct streaming for `.tar.zst` and `.zip` archives with atomic conditional SQL lease locking (`WHERE locked_by_device_id IS NULL OR locked_until < now`).
 - **RFC 4918 WebDAV Server**: Mountable WebDAV endpoints (`/webdav/*`) isolated to `tenants/{tenant_id}/`.
 - **Security Hardened**: Removed all third-party Sentry DSNs and external telemetry pings; fail-closed HMAC-SHA256 JWT & Device Token verification.
-- **Upstream Foundation**: Built upon and adapted from [tuquet/storage](https://github.com/tuquet/storage).
 
 ---
 
 <div align="center">
-    <a href="https://github.com/tuquet/storage"><img width="80%" alt="logo" src="readme/banner.png" /></a>
-    <p><em>🗂️ Beyond image hosting: an all-in-one, multi-tenant file management and browser profile hub.</em></p>
+    <a href="https://github.com/operon-system/storage"><img width="80%" alt="logo" src="readme/banner.png" /></a>
+    <p><em>🗂️ Multi-workspace encrypted browser profile sync and WebDAV object storage hub.</em></p>
 </div>
-
----
-
-> [!IMPORTANT]
->
-> **If you encounter issues, please check the [announcements](https://github.com/tuquet/storage/discussions/categories/announcements) and [Telegram channel](https://t.me/tuquet) first. Important notices and breaking changes will be explained in the announcements!**
 
 
 # 1. 💡 Introduction

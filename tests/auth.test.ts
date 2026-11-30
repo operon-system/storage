@@ -206,8 +206,8 @@ describe('Multi-Tenant Edge Authentication', () => {
   });
 
   it('verifies _middleware.ts blocks unauthorized API and allows authorized', async () => {
-    // 1. Unauthenticated request to /api/manage -> should return 401
-    const unauthReq = new Request('http://localhost:8080/api/manage/files', {
+    // 1. Unauthenticated request to /api/files -> should return 401
+    const unauthReq = new Request('http://localhost:8080/api/files', {
       method: 'GET',
     });
     const ctx1 = {
@@ -247,7 +247,7 @@ describe('Multi-Tenant Edge Authentication', () => {
       exp: Math.floor(Date.now() / 1000) + 3600,
     };
     const token = await createMockJwt(payload, TEST_SECRET);
-    const authReq = new Request('http://localhost:8080/api/manage/files', {
+    const authReq = new Request('http://localhost:8080/api/files', {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,

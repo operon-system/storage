@@ -1,6 +1,6 @@
 {
   "id": "/app/storage",
-  "name": "Operon Storage",
+  "name": "Storage — Operon",
   "short_name": "Storage",
   "description": "Encrypted profile sync and multi-workspace cloud storage for the Operon ecosystem.",
   "lang": "vi",
